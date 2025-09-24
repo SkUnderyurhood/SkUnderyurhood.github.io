@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<header>
+  <h1>DEREKPOGS</h1>
+  <img src="myphoto.jpg" alt="My Photo" class="profile-pic">
+  <p>      Masaya ako at marunong nako ng kaunti sa programing hahaha</p>
+</header>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <!-- Link to your CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  </header>
+
+  <section>
+    <h2>My Skills</h2>
+    <ul>
+      <li> KUMAIN </li>
+      <li> MATULOG </li>
+      <li> MAGPALAKI NG ITLOG hahaha</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <p>Ito sana ang mga pwedeng gawin ng page:</p>
+    <ul>
+      <li><a href="#">click sample link 1</a></li>
+      <li><a href="#">click sample link 2</a></li>
+      <li><a href="#">click sample link 3</a></li>
+    </ul>
+  </section>
+<section>
+  <h2>File Storage</h2>
+  <p>Select a file to store:</p>
+
+  <!-- Hidden file input -->
+  <input type="file" id="fileInput" style="display: none;">
+
+  <!-- Button that opens the file picker -->
+  <button onclick="document.getElementById('fileInput').click()">Choose File</button>
+
+  <!-- Show selected file name -->
+  <p id="fileName">No file selected</p>
+</section>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const fileNameDisplay = document.getElementById('fileName');
+
+  fileInput.addEventListener('change', function() {
+    if (fileInput.files.length > 0) {
+      fileNameDisplay.textContent = "Selected file: " + fileInput.files[0].name;
+    } else {
+      fileNameDisplay.textContent = "No file selected";
+    }
+  });
+</script>
+<section>
+  <h2>File Storage</h2>
+  <p>Select a file to preview:</p>
+
+  <!-- Hidden file input -->
+  <input type="file" id="fileInput" style="display: none;">
+
+  <!-- Button that opens the file picker -->
+  <button onclick="document.getElementById('fileInput').click()">Choose File</button>
+
+  <!-- Show selected file name + link -->
+  <p id="fileOutput">No file selected</p>
+</section>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const fileOutput = document.getElementById('fileOutput');
+
+  fileInput.addEventListener('change', function() {
+    if (fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      const fileURL = URL.createObjectURL(file);
+
+      // Display clickable link
+      fileOutput.innerHTML = `Selected file: <a href="${fileURL}" target="_blank">${file.name}</a>`;
+    } else {
+      fileOutput.textContent = "No file selected";
+    }
+  });
+</script>
+  <section>
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:derekadobo@gmail.com">derekadobo@gmail.com</a></p>
+    <button>click here</button>
+  </section>
+
+  <footer>
+    <p>thank you for visiting derekpogs sample page</p>
+  </footer>
+
+</body>
+</html>
